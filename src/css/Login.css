@@ -1,0 +1,339 @@
+/* =========================================================
+   Auth Pages — Login & Register
+   Shared design language: split-screen layout, gradient
+   brand panel with a network motif, and a soft glass card.
+   Register.css reuses these classes via @import.
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  background: var(--color-app-bg);
+}
+
+/* ---------- Left visual panel ---------- */
+.auth-visual {
+  position: relative;
+  flex: 0 0 46%;
+  max-width: 46%;
+  background: var(--gradient-brand);
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-visual-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.18) 1px, transparent 0);
+  background-size: 26px 26px;
+  opacity: 0.6;
+}
+
+.auth-visual::before,
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.auth-visual::before {
+  width: 320px;
+  height: 320px;
+  background: rgba(255, 255, 255, 0.18);
+  top: -100px;
+  right: -100px;
+}
+
+.auth-visual::after {
+  width: 260px;
+  height: 260px;
+  background: rgba(6, 182, 212, 0.35);
+  bottom: -80px;
+  left: -60px;
+}
+
+.auth-visual-network {
+  position: absolute;
+  width: 70%;
+  max-width: 420px;
+  bottom: 6%;
+  right: -6%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 56px 64px;
+  color: #fff;
+}
+
+.auth-visual-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-visual-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+
+.auth-visual-mid {
+  margin: auto 0;
+  padding: 48px 0;
+  max-width: 420px;
+}
+
+.auth-visual-mid h1 {
+  color: #fff;
+  font-size: 2.15rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.auth-visual-mid p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.auth-visual-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.auth-feature-chip:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.auth-feature-chip:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.auth-feature-chip i {
+  font-size: 1rem;
+  color: #fff;
+}
+
+/* ---------- Right form panel ---------- */
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  position: relative;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 44px 40px 36px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.auth-card-accent {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 4px;
+  border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+  background: var(--gradient-brand);
+}
+
+.auth-card-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.auth-card-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-card-header h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.auth-form .form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+}
+
+.auth-form .form-control {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: var(--transition-base);
+}
+
+.auth-form .form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrap .form-control {
+  padding-left: 40px;
+}
+
+.input-icon-wrap .input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.input-icon-btn {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-base);
+}
+
+.input-icon-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.auth-options {
+  font-size: 0.875rem;
+}
+
+.auth-options .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.auth-link {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.btn-auth-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-primary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-auth-submit i {
+  transition: transform 0.2s ease;
+}
+
+.btn-auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.35);
+  color: #fff;
+}
+
+.btn-auth-submit:hover i {
+  transform: translateX(3px);
+}
+
+.btn-auth-submit:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-auth-submit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: var(--color-body);
+}
+
+.auth-switch a {
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .auth-form-panel {
+    padding: 48px 20px;
+  }
+
+  .auth-card {
+    padding: 36px 28px 28px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .auth-card {
+    padding: 30px 20px 24px;
+    border-radius: var(--radius-md);
+  }
+}
