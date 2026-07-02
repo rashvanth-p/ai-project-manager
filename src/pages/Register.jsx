@@ -58,14 +58,12 @@ function Register() {
         alert(response.message);
       }
     } catch (error) {
-      console.log(error);
+  console.log("Status:", error.response?.status);
+  console.log("Response:", error.response?.data);
+  console.log(error);
 
-      if (error.response) {
-        alert(error.response.data.message);
-      } else {
-        alert("Server Error");
-      }
-    }
+  alert(JSON.stringify(error.response?.data || error.message));
+}
 
     setLoading(false);
   };
